@@ -483,9 +483,7 @@ p,li{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
 <section class="band" id="treball"><div class="wrap">
 <h2>Com treballarem</h2>
 <ol class="tl" id="tl"></ol>
-<h3 style="margin-top:20px;color:var(--red)">Activitats: les fitxes d’investigació</h3>
-<p class="small" style="margin-top:4px">Són les activitats que us porten fins al moodboard: us diuen què heu d’observar i investigar a cada acabat. La fitxa 00 es fa en grup; les fitxes 01 a 04 són individuals. Les anireu trobant al Classroom a mesura que avancem en el repte.</p>
-<div class="fits" id="fits"></div>
+
 </div></section>
 <section class="band" id="lliurament" style="background:var(--paper);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Què entregareu</h2>
@@ -599,7 +597,6 @@ $('#atlasIn').insertAdjacentHTML('beforeend',R.map(r=>`<button class="hs" style=
 $('#legend').innerHTML=F.map(f=>`<div class="lg" style="--c:${tx(f)}"><span class="sw"></span><div><b><span class="fi">${f.icon}</span>${f.n}. ${esc(f.name)}</b><div class="rl">${R.filter(r=>r.f===f.n).map(r=>`<a class="rbtn" href="#regio-${pad(r.n)}"><span><i>${r.n}</i>${esc(r.title)}</span></a>`).join('')}</div></div></div>`).join('');
 showFam(cur);
 $('#tl').innerHTML=TL.map((t,i)=>`<li><span class="d">${i+1}</span><div><h3><span class="ti">${TLI[i]||''}</span>${t[0]}</h3><p>${t[1]}</p>${t[2].length?`<div class="fx">${t[2].map(k=>`<span class="ftag" style="--c:${FT[k][2]}">${t_('Fitxa')} ${FT[k][0]} · ${FT[k][1]}</span>`).join('')}</div>`:''}</div></li>`).join('');
-$('#fits').innerHTML=FT.map(t=>`<span class="ftag" style="--c:${t[2]}">${t_('Fitxa')} ${t[0]} · ${t[1]}</span>`).join('');
 $('#dl').innerHTML=DL.map((d,i)=>`<div class="dv"><span class="no">E0${i+1}</span><span class="di" aria-hidden="true">${DI[i]}</span><h3>${d[0]}</h3><p class="fmt">${d[1]}</p>${d[2].replace(/<p class="mi">[\s\S]*$/,'')}${d[5]?`<div class="th one"><button class="fit" data-zoom="img/ll/${d[5]}.jpg" data-cap="${d[6]}"><img src="img/ll/${d[5]}.jpg" alt="${d[6]}" loading="lazy"><span>${t('Exemple · Nova York')}</span></button></div>`:''}</div>`).join('');
 }
 const applyStatic=()=>{const es=isES();document.documentElement.lang=es?'es':'ca';ES.st.forEach(([q,h])=>{const el=document.querySelector(q);if(!el)return;if(el.dataset.ca===undefined)el.dataset.ca=el.innerHTML;el.innerHTML=es?h:el.dataset.ca});$('#lb').setAttribute('aria-label',t('Imatge ampliada'));document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===window.LANG))};

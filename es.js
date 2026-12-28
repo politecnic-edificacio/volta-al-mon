@@ -332,8 +332,6 @@ ES.st=[
 ["#acabats .horitzo h3","La línea del horizonte"],
 ["#acabats .horitzo p","Una cota compartida recorre el vestíbulo y entra en las seis casetas. Cada equipo la resuelve con el material que quiera, pero <b>la altura debe coincidir al milímetro</b> en todo el proyecto."],
 ["#treball h2","Cómo trabajaremos"],
-["#treball h3[style]","Actividades: las fichas de investigación"],
-["#treball p.small","Son las actividades que os llevan hasta el moodboard: os dicen qué tenéis que observar e investigar en cada acabado. La ficha 00 se hace en grupo; las fichas 01 a 04 son individuales. Las iréis encontrando en el Classroom a medida que avancemos en el reto."],
 ["#lliurament h2","Qué entregaréis"],
 ["#lliurament .lead","Las fichas os ayudan a investigar. Con esta investigación construís vuestra propuesta, y al final del reto cada equipo entrega estas tres actividades evaluables. A medida que avancéis en el reto, se colgarán los enunciados en el Classroom. Tocad un ejemplo para verlo en grande: el ejemplo es de una ciudad de otra época, Nueva York, para que veáis el nivel que esperamos sin copiar nada."],
 ["#lbX","Cerrar <svg class=\"gi\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg>"]
