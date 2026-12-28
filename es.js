@@ -333,9 +333,10 @@ ES.st=[
 ["#acabats .horitzo p","Una cota compartida recorre el vestíbulo y entra en las seis casetas. Cada equipo la resuelve con el material que quiera, pero <b>la altura debe coincidir al milímetro</b> en todo el proyecto."],
 ["#treball h2","Cómo trabajaremos"],
 ["#treball h3[style]","Actividades: las fichas de investigación"],
-["#treball p.small","Son las actividades que os llevan hasta el moodboard: os dicen qué tenéis que observar e investigar en cada acabado. La ficha 00 se hace en grupo; las fichas 01 a 04 son individuales. Las fichas están en catalán. Tocad una ficha para verla en grande."],
+["#treball p.small","Son las actividades que os llevan hasta el moodboard: os dicen qué tenéis que observar e investigar en cada acabado. La ficha 00 se hace en grupo; las fichas 01 a 04 son individuales. Las iréis encontrando en el Classroom a medida que avancemos en el reto."],
+["#clsrF span","Las fichas, en el Classroom"],
 ["#lliurament h2","Qué entregaréis"],
-["#lliurament .lead","Las fichas os ayudan a investigar. Con esta investigación construís vuestra propuesta, y al final del reto cada equipo entrega estas tres actividades evaluables. Tocad un enunciado o un ejemplo para verlo en grande. El ejemplo es de una ciudad de otra época, Nueva York, para que veáis el nivel que esperamos sin copiar nada."],
+["#lliurament .lead","Las fichas os ayudan a investigar. Con esta investigación construís vuestra propuesta, y al final del reto cada equipo entrega estas tres actividades evaluables. Cada enunciado lo encontraréis en el Classroom cuando llegue el momento. Tocad un ejemplo para verlo en grande: el ejemplo es de una ciudad de otra época, Nueva York, para que veáis el nivel que esperamos sin copiar nada."],
 ["#lbX","Cerrar <svg class=\"gi\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg>"]
 ];
 ES.ST=[['Escoged puerto','En clase, los equipos os repartís las seis <b>familias</b>. Después, cada equipo escoge una <b>región</b> y un puerto de la suya.'],['Investigad','<b>Cultura</b>, vida cotidiana, <b>tradición constructiva</b>, materiales y colores.'],['Sintetizad','Un <b>moodboard</b> con imágenes, materiales y colores que muestre el carácter de vuestro puerto.'],['Construid','La <b>caseta de placas de yeso laminado</b>, con los <b>cuatro acabados</b> inspirados en vuestro puerto.']];

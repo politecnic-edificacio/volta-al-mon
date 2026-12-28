@@ -389,6 +389,14 @@ p,li{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
 #treball p.small{max-width:72ch}
 .note{padding-inline:max(clamp(24px,4vw,48px),calc((100% - 66ch)/2))}
 .fits .fit span{min-height:2.7em}
+.fits{display:flex!important;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ftag{display:inline-flex;align-items:center;font-weight:600;font-size:.8125rem;color:#fff;background:var(--c);border-radius:99px;padding:7px 13px;letter-spacing:-.005em}
+.clsr{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;font-weight:600;font-size:.9375rem;color:var(--ink);text-decoration:none;background:#fff;border:1px solid var(--line,#dfe2e8);border-radius:99px;padding:8px 16px 8px 12px;margin:6px 0 18px;min-height:44px}
+.clsr img{width:22px;height:22px}
+.clsr:hover{border-color:#0F9D58}
+#clsrF{margin-top:16px}
+.dv .th.one{grid-template-columns:minmax(0,260px)}
+.dv .th.one .fit img{height:170px}
 @media(max-width:560px){.lead,.note{text-align:left}.nav{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:28px}.dv .th .fit img{height:130px}}
 .vocs{margin-top:8px;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.vocs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.vocs{grid-template-columns:minmax(0,1fr)}}.vo{display:flex;flex-direction:column}.vo .b{flex:1}
 .vo img{aspect-ratio:16/10}
@@ -480,12 +488,13 @@ p,li{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
 <h2>Com treballarem</h2>
 <ol class="tl" id="tl"></ol>
 <h3 style="margin-top:20px;color:var(--red)">Activitats: les fitxes d’investigació</h3>
-<p class="small" style="margin-top:4px">Són les activitats que us porten fins al moodboard: us diuen què heu d’observar i investigar a cada acabat. La fitxa 00 es fa en grup; les fitxes 01 a 04 són individuals. Toqueu una fitxa per veure-la gran.</p>
+<p class="small" style="margin-top:4px">Són les activitats que us porten fins al moodboard: us diuen què heu d’observar i investigar a cada acabat. La fitxa 00 es fa en grup; les fitxes 01 a 04 són individuals. Les anireu trobant al Classroom a mesura que avancem en el repte.</p>
 <div class="fits" id="fits"></div>
+<a class="clsr" id="clsrF" href="https://classroom.google.com" target="_blank" rel="noopener"><img src="img/brand/classroom.svg" alt=""><span>Les fitxes, al Classroom</span></a>
 </div></section>
 <section class="band" id="lliurament" style="background:var(--paper);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Què entregareu</h2>
-<p class="lead" style="margin-top:14px">Les fitxes us ajuden a investigar. Amb aquesta investigació construïu la vostra proposta, i al final del repte cada equip entrega aquestes tres activitats avaluables. Toqueu un enunciat o un exemple per veure’l gran. L’exemple és d’una ciutat d’una altra època, Nova York, perquè vegeu el nivell que esperem sense copiar-ne res.</p>
+<p class="lead" style="margin-top:14px">Les fitxes us ajuden a investigar. Amb aquesta investigació construïu la vostra proposta, i al final del repte cada equip entrega aquestes tres activitats avaluables. Cada enunciat el trobareu al Classroom quan arribi el moment. Toqueu un exemple per veure’l gran: l’exemple és d’una ciutat d’una altra època, Nova York, perquè vegeu el nivell que esperem sense copiar-ne res.</p>
 <div class="dl" id="dl"></div>
 </div></section>
 </main>
@@ -586,7 +595,7 @@ const route=()=>{const h=location.hash.slice(1);let m=h.match(/^regio-(\d\d)$/);
 const t_=t;
 function render(){const es=isES();R=es?RES:RCA;F=es?FES:FCA;
 const ST=es?ES.ST:ST0,AC=es?AC0.map((a,i)=>[a[0],ES.AC[i][0],ES.AC[i][1]]):AC0,TL=es?TL0.map((x,i)=>[ES.TL[i][0],ES.TL[i][1],x[2]]):TL0,FT=es?FT0.map((x,i)=>[x[0],ES.FT[i],x[2]]):FT0;
-const DL=es?DL0.map((d,i)=>{const e=ES.DL[i];return[e[0],e[1],e[2]+ul(e[3]),d[3],e[4],d[5],e[5]]}):DL0;
+const DL=es?DL0.map((d,i)=>{const e=ES.DL[i];return[e[0],e[1],e[2],d[3],e[4],d[5],e[5]]}):DL0;
 $('#heroChips').innerHTML=F.map(f=>`<a class="chip" style="--c:${f.c}" href="#fam-${f.n}"><i></i>${esc(f.name)}</a>`).join('');
 $('#steps').innerHTML=ST.map((s,i)=>`<div class="step"><div class="ic">${recol(window.REPTEIC[i],'#1E3385')}<span class="num">${i+1}</span></div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 $('#acab').innerHTML=AC.map(a=>`<div class="ac">${recol(A[a[0]],'#1E3385')}<h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
@@ -594,10 +603,9 @@ document.querySelectorAll('#atlasIn .hs').forEach(e=>e.remove());
 $('#atlasIn').insertAdjacentHTML('beforeend',R.map(r=>`<button class="hs" style="left:${r.x}%;top:${r.y}%;--c:${fam(r.f).c};--tx:${tx(fam(r.f))}" data-r="${r.n}" aria-label="${r.n}. ${esc(r.title)}"><span>${r.n} · ${esc(r.title)}</span></button>`).join(''));
 $('#legend').innerHTML=F.map(f=>`<div class="lg" style="--c:${tx(f)}"><span class="sw"></span><div><b><span class="fi">${f.icon}</span>${f.n}. ${esc(f.name)}</b><div class="rl">${R.filter(r=>r.f===f.n).map(r=>`<a class="rbtn" href="#regio-${pad(r.n)}"><span><i>${r.n}</i>${esc(r.title)}</span></a>`).join('')}</div></div></div>`).join('');
 showFam(cur);
-$('#tl').innerHTML=TL.map((t,i)=>`<li><span class="d">${i+1}</span><div><h3><span class="ti">${TLI[i]||''}</span>${t[0]}</h3><p>${t[1]}</p>${t[2].length?`<div class="fx">${t[2].map(k=>`<button style="--c:${FT[k][2]}" data-zoom="img/fit/f${k}_0.jpg" data-cap="${t_('Fitxa')} ${FT[k][0]} · ${FT[k][1]}">${t_('Fitxa')} ${FT[k][0]} · ${FT[k][1]}</button>`).join('')}</div>`:''}</div></li>`).join('');
-$('#fits').innerHTML=FT.map((t,k)=>`<button class="fit" style="--c:${t[2]}" data-zoom="img/fit/f${k}_0.jpg" data-cap="${t_('Fitxa')} ${t[0]} · ${t[1]}"><img src="img/fit/f${k}_0.jpg" alt="${t_('Fitxa')} ${t[0]}: ${t[1]}" loading="lazy"><span><i>${t_('Fitxa')} ${t[0]}</i> · ${t[1]}</span></button>`).join('');
-$('#dl').innerHTML=DL.map((d,i)=>`<div class="dv"><span class="no">E0${i+1}</span><span class="di" aria-hidden="true">${DI[i]}</span><h3>${d[0]}</h3><p class="fmt">${d[1]}</p>${d[2]}
-<div class="th${d[5]?'':' one'}"><button class="fit" data-zoom="img/ll/enun_${d[3]}.jpg" data-cap="${t('Enunciat')} · ${d[4]}"><img src="img/ll/enun_${d[3]}.jpg" alt="${t('Enunciat')}: ${d[4]}" loading="lazy"><span>${t('Enunciat')}</span></button>${d[5]?`<button class="fit" data-zoom="img/ll/${d[5]}.jpg" data-cap="${d[6]}"><img src="img/ll/${d[5]}.jpg" alt="${d[6]}" loading="lazy"><span>${t('Exemple · Nova York')}</span></button>`:''}</div>${d[3]==='planol'?`<p class="mi cst">${isES()?'Planos de vuestra caseta: alzados desplegados alrededor de la planta':'Plànols de la vostra caseta: alçats desplegats al voltant de la planta'}</p><div class="cas">${[1,2,3,4,5,6].map(n=>`<button class="fit" data-zoom="img/ll/caseta_${n}.jpg" data-cap="${isES()?'Caseta':'Caseta'} ${n} · ${isES()?'planta y alzados desplegados, E 1:30':'planta i alçats desplegats, E 1:30'}"><img src="img/ll/caseta_${n}.jpg" alt="Caseta ${n}" loading="lazy"><span>Caseta ${n}</span></button>`).join('')}</div>`:''}</div>`).join('');
+$('#tl').innerHTML=TL.map((t,i)=>`<li><span class="d">${i+1}</span><div><h3><span class="ti">${TLI[i]||''}</span>${t[0]}</h3><p>${t[1]}</p>${t[2].length?`<div class="fx">${t[2].map(k=>`<span class="ftag" style="--c:${FT[k][2]}">${t_('Fitxa')} ${FT[k][0]} · ${FT[k][1]}</span>`).join('')}</div>`:''}</div></li>`).join('');
+$('#fits').innerHTML=FT.map(t=>`<span class="ftag" style="--c:${t[2]}">${t_('Fitxa')} ${t[0]} · ${t[1]}</span>`).join('');
+$('#dl').innerHTML=DL.map((d,i)=>`<div class="dv"><span class="no">E0${i+1}</span><span class="di" aria-hidden="true">${DI[i]}</span><h3>${d[0]}</h3><p class="fmt">${d[1]}</p>${d[2].replace(/<p class="mi">[\s\S]*$/,'')}<a class="clsr" href="https://classroom.google.com" target="_blank" rel="noopener"><img src="img/brand/classroom.svg" alt="">${isES()?'El enunciado lo encontraréis en el Classroom':'L’enunciat el trobareu al Classroom'}</a>${d[5]?`<div class="th one"><button class="fit" data-zoom="img/ll/${d[5]}.jpg" data-cap="${d[6]}"><img src="img/ll/${d[5]}.jpg" alt="${d[6]}" loading="lazy"><span>${t('Exemple · Nova York')}</span></button></div>`:''}</div>`).join('');
 }
 const applyStatic=()=>{const es=isES();document.documentElement.lang=es?'es':'ca';ES.st.forEach(([q,h])=>{const el=document.querySelector(q);if(!el)return;if(el.dataset.ca===undefined)el.dataset.ca=el.innerHTML;el.innerHTML=es?h:el.dataset.ca});$('#lb').setAttribute('aria-label',t('Imatge ampliada'));document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===window.LANG))};
 try{if(localStorage.getItem('r03lang')==='es')window.LANG='es'}catch(e){}
